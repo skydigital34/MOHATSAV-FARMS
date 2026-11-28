@@ -15,6 +15,7 @@ import WhatWeOffer from './components/WhatWeOffer';
 import PerfectVenues from './components/PerfectVenues';
 import GroundRules from './components/GroundRules';
 import Amenities from './components/Amenities';
+import Gallery from './components/Gallery';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import BlogsSection from './components/BlogsSection';
@@ -80,8 +81,9 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
 
   const [currentView, setCurrentView] = useState(() => {
-    if (typeof window !== 'undefined' && window.location.hash === '#blogs') {
-      return 'blogs';
+    if (typeof window !== 'undefined') {
+      if (window.location.hash === '#blogs') return 'blogs';
+      if (window.location.hash === '#gallery') return 'gallery';
     }
     return 'landing';
   });
@@ -91,6 +93,9 @@ function App() {
     const handleHashChange = () => {
       if (window.location.hash === '#blogs') {
         setCurrentView('blogs');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (window.location.hash === '#gallery') {
+        setCurrentView('gallery');
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
         setCurrentView('landing');
@@ -139,6 +144,13 @@ function App() {
     if (targetId === 'blogs') {
       setCurrentView('blogs');
       window.history.pushState(null, '', '#blogs');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (targetId === 'gallery') {
+      setCurrentView('gallery');
+      window.history.pushState(null, '', '#gallery');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -225,7 +237,83 @@ function App() {
           </main>
 
           <Footer onNavigate={handleNavigate} />
-          <FloatingWidgets showContent={true} />
+          <FloatingWidgets 
+            showContent={true} 
+            onNavigate={handleNavigate} 
+            currentView={currentView} 
+          />
+          <MobileMenu 
+            isOpen={isMobileMenuOpen} 
+            onClose={() => setIsMobileMenuOpen(false)} 
+            onNavigate={handleNavigate}
+          />
+        </div>
+      ) : currentView === 'gallery' ? (
+        <div className="dynamic-gallery-view-page">
+          {/* Dynamic Top Bar for Gallery Section */}
+          <header className="dynamic-gallery-topbar">
+            <div className="dynamic-gallery-topbar-inner">
+              <button 
+                type="button"
+                className="btn-dynamic-back"
+                onClick={() => handleNavigate('home')}
+              >
+                <ArrowLeft size={16} />
+                <span>Back to Main Site</span>
+              </button>
+
+              <div 
+                className="logo-container" 
+                onClick={() => handleNavigate('home')}
+                style={{ cursor: 'pointer' }}
+              >
+                <span>MAHOTSAV FARMS</span>
+              </div>
+
+              <div className="dynamic-topbar-actions">
+                <button 
+                  className="btn-nav-reserve"
+                  onClick={() => handleNavigate('contact')}
+                >
+                  Book Now
+                  <span className="arrow-circle">
+                    <ArrowUpRight size={12} />
+                  </span>
+                </button>
+                
+                <div 
+                  className="bento-menu-btn" 
+                  title="Menu"
+                  onClick={() => setIsMobileMenuOpen(true)}
+                >
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                  <div className="bento-dot"></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main className="dynamic-gallery-main-wrapper">
+            <Gallery 
+              onNavigate={handleNavigate}
+              isDynamicView={true}
+              onBackToHome={() => handleNavigate('home')}
+            />
+          </main>
+
+          <Footer onNavigate={handleNavigate} />
+          <FloatingWidgets 
+            showContent={true} 
+            onNavigate={handleNavigate} 
+            currentView={currentView} 
+          />
           <MobileMenu 
             isOpen={isMobileMenuOpen} 
             onClose={() => setIsMobileMenuOpen(false)} 
@@ -296,6 +384,7 @@ function App() {
             </div>
 
             <a href="#amenities" className="nav-link" onClick={() => handleNavigate('amenities')}>Facilities</a>
+            <a href="#gallery" className="nav-link" onClick={(e) => { e.preventDefault(); handleNavigate('gallery'); }}>Gallery</a>
             <a href="#ground-rules" className="nav-link" onClick={() => handleNavigate('ground-rules')}>Ground Rules</a>
             <a href="#blogs" className="nav-link" onClick={(e) => { e.preventDefault(); handleNavigate('blogs'); }}>Blogs & Guides</a>
             <a href="#contact" className="nav-link" onClick={() => handleNavigate('contact')}>Contact Us</a>
@@ -409,7 +498,8 @@ function App() {
           </div>
         </motion.footer>
 
-        {/* FLOATING SOCIAL SIDEBAR */}
+        {/* FLOATING SOCIAL SIDEBAR (Hidden as requested) */}
+        {/* 
         <motion.div 
           className="social-sidebar"
           variants={sidebarVariants}
@@ -424,6 +514,7 @@ function App() {
             <Youtube className="social-icon" />
           </motion.a>
         </motion.div>
+        */}
       </div>
 
       {/* 2. ABOUT US SECTION */}
@@ -444,7 +535,7 @@ function App() {
       {/* 7. TESTIMONIALS */}
       <Testimonials />
 
-      {/* NOTE: BlogsSection is hidden from landing section and present only in dynamic section */}
+      {/* NOTE: BlogsSection and Gallery are presented dynamically */}
 
       {/* 8. FAQ ACCORDION */}
       <FAQ />
@@ -455,8 +546,12 @@ function App() {
       {/* 10. FOOTER */}
       <Footer onNavigate={handleNavigate} />
 
-      {/* 11. FLOATING WIDGETS (WHATSAPP + CALL) */}
-      <FloatingWidgets showContent={showContent} />
+      {/* 11. FLOATING WIDGETS (GALLERY HOOK + WHATSAPP + CALL) */}
+      <FloatingWidgets 
+        showContent={showContent} 
+        onNavigate={handleNavigate} 
+        currentView={currentView} 
+      />
 
       {/* Mobile Navigation Elements */}
       <BottomNavBar activeSection={activeSection} onNavigate={(targetId) => handleNavigate(targetId)} />

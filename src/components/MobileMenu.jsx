@@ -8,6 +8,7 @@ const MENU_LINKS = [
   { label: 'What We Offer?', targetId: 'what-we-offer' },
   { label: 'Perfect Venues', targetId: 'perfect-venues' },
   { label: 'Facilities', targetId: 'amenities' },
+  { label: 'Photo Gallery', targetId: 'gallery' },
   { label: 'Ground Rules', targetId: 'ground-rules' },
   { label: 'Testimonials', targetId: 'testimonials' },
   { label: 'Blogs & Guides', targetId: 'blogs' },

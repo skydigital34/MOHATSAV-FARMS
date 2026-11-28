@@ -58,6 +58,7 @@ export default function Footer({ onNavigate }) {
               <li><a href="#what-we-offer" onClick={(e) => handleScrollTo(e, 'what-we-offer')}>What We Offer?</a></li>
               <li><a href="#perfect-venues" onClick={(e) => handleScrollTo(e, 'perfect-venues')}>Perfect Venues</a></li>
               <li><a href="#amenities" onClick={(e) => handleScrollTo(e, 'amenities')}>Facilities</a></li>
+              <li><a href="#gallery" onClick={(e) => handleScrollTo(e, 'gallery')}>Photo Gallery</a></li>
               <li><a href="#ground-rules" onClick={(e) => handleScrollTo(e, 'ground-rules')}>Ground Rules</a></li>
               <li><a href="#blogs" onClick={(e) => handleScrollTo(e, 'blogs')}>Blogs & Guides</a></li>
               <li><a href="#faq" onClick={(e) => handleScrollTo(e, 'faq')}>FAQ</a></li>
