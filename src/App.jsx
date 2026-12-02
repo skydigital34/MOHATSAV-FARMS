@@ -324,12 +324,11 @@ function App() {
         <>
           {/* 1. HERO SECTION */}
           <div className="hero-container" id="home">
-            {/* Background Hero Image with Mobile & Desktop Optimization */}
+            {/* Background Hero Image */}
             <picture className="hero-background-picture">
-              <source media="(max-width: 768px), (orientation: portrait)" srcSet="/hero-stage-mobile.jpg" />
               <img 
-                src="/hero-stage.jpg" 
-                alt="Mahotsav Farms Venue Stage" 
+                src="/hero-venue-twilight.jpg" 
+                alt="Mahotsav Farms Venue Stage and Lawn" 
                 className="hero-background-image visible" 
               />
             </picture>
