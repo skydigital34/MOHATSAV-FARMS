@@ -256,6 +256,14 @@
   margin-top: 10px;
 }
 
+.hero-eyebrow {
+  display: none;
+}
+
+.hero-heading-desktop-prefix {
+  display: inline;
+}
+
 .hero-heading {
   font-family: var(--font-serif);
   font-size: clamp(2.3rem, 5.2vw, 3.8rem);
@@ -852,20 +860,32 @@
   }
 
   .hero-container {
-    padding: 12px 14px 18px;
-    height: 100dvh;
-    min-height: 540px;
-    max-height: 100dvh;
+    padding: 14px 16px 24px;
+    height: clamp(440px, 60dvh, 520px);
+    min-height: 440px;
+    max-height: 520px;
     overflow: hidden;
   }
 
+  .hero-background-picture img,
+  .hero-background-image {
+    object-position: center 48%;
+  }
+
+  .video-overlay {
+    background:
+      radial-gradient(ellipse 92% 60% at 50% 48%, rgba(10, 8, 16, 0.58) 0%, rgba(10, 8, 16, 0.28) 58%, rgba(10, 8, 16, 0.08) 100%),
+      linear-gradient(to bottom, rgba(10, 9, 14, 0.48) 0%, transparent 25%),
+      linear-gradient(to top, rgba(10, 9, 14, 0.36) 0%, transparent 22%);
+  }
+
   .hero-main-content {
-    margin: 0 0 auto;
-    gap: 7px;
+    margin: auto 0;
+    gap: 8px;
     width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
   }
 
@@ -881,16 +901,84 @@
     margin-top: 0;
   }
 
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    margin-bottom: 6px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(236, 198, 128, 0.95));
+    flex-shrink: 0;
+  }
+
+  .hero-eyebrow::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: linear-gradient(to left, transparent, rgba(236, 198, 128, 0.95));
+    flex-shrink: 0;
+  }
+
+  .hero-heading-desktop-prefix {
+    display: none;
+  }
+
+  .hero-heading br {
+    display: none;
+  }
+
   .hero-heading {
-    font-size: clamp(1.55rem, 6.2vw, 2.05rem);
-    line-height: 1.15;
+    font-size: clamp(1.65rem, 6.4vw, 2.15rem);
+    line-height: 1.02;
+    letter-spacing: 1.5px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.88), 0 2px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .hero-heading span.highlight {
+    display: block;
+    font-style: normal;
+    font-weight: 600;
+    font-size: clamp(1.6rem, 6.2vw, 2.05rem);
+    letter-spacing: 2.2px;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.88), 0 0 22px rgba(255, 255, 255, 0.2);
+    margin-bottom: 2px;
+  }
+
+  .hero-heading .hero-heading-accent {
+    display: block;
+    font-size: clamp(2.25rem, 9.6vw, 3rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: 1.2px;
+    background: linear-gradient(180deg, #fff6dc 0%, #f1cf84 48%, #c9963b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 22px rgba(235, 190, 100, 0.35));
   }
 
   .hero-description {
-    font-size: 12px;
-    line-height: 1.4;
-    margin: 8px auto 14px;
-    max-width: 310px;
+    font-size: 11.5px;
+    line-height: 1.42;
+    margin: 10px auto 14px;
+    max-width: 320px;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
   }
 
   .hero-actions {
@@ -898,18 +986,33 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    max-width: 320px;
+    max-width: 350px;
     margin: 0 auto;
     gap: 10px;
   }
   
-  .btn-primary, .btn-secondary {
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
     justify-content: center;
     width: auto;
     min-height: 38px;
     padding: 8px 14px;
-    font-size: 11px;
+    font-size: 10.5px;
     letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+
+  .hero-actions .btn-primary {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  .hero-actions .btn-secondary {
+    background: rgba(168, 128, 58, 0.28);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(246, 214, 145, 0.55);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.25);
   }
 
   .experience-card-wrapper {
@@ -943,11 +1046,7 @@
   }
 
   .hero-footer {
-    display: flex !important;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-top: 16px;
+    display: none !important;
   }
 
   .scroll-badge-container {
@@ -992,25 +1091,52 @@
   }
 
   .hero-container {
-    padding: 12px 10px 16px;
-    height: 100dvh;
-    min-height: 520px;
-    max-height: 100dvh;
+    padding: 12px 12px 22px;
+    height: clamp(410px, 56dvh, 470px);
+    min-height: 410px;
+    max-height: 470px;
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    width: 20px;
   }
 
   .hero-heading {
-    font-size: clamp(1.4rem, 7vw, 1.85rem);
+    font-size: clamp(1.45rem, 6.4vw, 1.85rem);
+  }
+
+  .hero-heading span.highlight {
+    font-size: clamp(1.4rem, 6.2vw, 1.8rem);
+  }
+
+  .hero-heading .hero-heading-accent {
+    font-size: clamp(2rem, 9.8vw, 2.65rem);
   }
 
   .hero-description {
-    font-size: 11.5px;
-    margin: 6px auto 12px;
-    max-width: 290px;
+    font-size: 11px;
+    margin: 8px auto 12px;
+    max-width: 300px;
   }
 
   .hero-actions {
-    max-width: 280px;
+    max-width: 100%;
     gap: 8px;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    padding: 8px 12px;
+    font-size: 10px;
+    min-height: 36px;
   }
 
   .experience-card-wrapper {
@@ -1040,8 +1166,18 @@
     padding: 6px;
   }
 
-  .hero-heading {
-    font-size: 1.7rem;
+  .hero-heading span.highlight {
+    font-size: 1.35rem;
+  }
+
+  .hero-heading .hero-heading-accent {
+    font-size: 1.95rem;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary {
+    padding: 7px 10px;
+    font-size: 9.5px;
   }
 
   .experience-card {
@@ -4068,11 +4204,11 @@
   }
   
   .hero-main-content {
-    margin-bottom: 20px;
+    margin: auto 0;
   }
 
   .hero-heading {
-    line-height: 1.15;
+    line-height: 1.02;
   }
 
   .bento-menu-btn {

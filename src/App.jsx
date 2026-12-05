@@ -324,8 +324,9 @@ function App() {
         <>
           {/* 1. HERO SECTION */}
           <div className="hero-container" id="home">
-            {/* Background Hero Image */}
+            {/* Background Hero Image with Mobile & Desktop Optimization */}
             <picture className="hero-background-picture">
+              <source media="(max-width: 768px), (orientation: portrait)" srcSet="/hero-venue-twilight-mobile.jpg" />
               <img 
                 src="/hero-venue-twilight.jpg" 
                 alt="Mahotsav Farms Venue Stage and Lawn" 
@@ -429,10 +430,13 @@ function App() {
         >
           {/* Left text and action block */}
           <div className="hero-text-block">
+            <motion.span className="hero-eyebrow" variants={fadeInUp}>
+              Your Perfect Venue
+            </motion.span>
             <motion.h1 className="hero-heading" variants={fadeInUp}>
-              Your Perfect Venue<br />
+              <span className="hero-heading-desktop-prefix">Your Perfect Venue<br /></span>
               <span className="highlight">for Every</span><br />
-              Celebration
+              <span className="hero-heading-accent">Celebration</span>
             </motion.h1>
 
             <motion.p className="hero-description" variants={fadeInUp}>
